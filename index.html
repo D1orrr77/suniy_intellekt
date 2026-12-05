@@ -6,7 +6,658 @@
     <title>Sun’iy intellekt va uning imkoniyatlari</title>
     <meta
       name="description"
-      content="Sun’iy intellekt — kompyuter tizimlarining ma’lumotlardan o‘rganish, naqshlarni aniqlash, tilni tushunish va murakkab vazifalarni bajarish imkoniyatlarini o‘rganuvchi soha."
+      content="Sun’iy intellekt — kompyuter tizimlarining ma’lumotlardan o‘rganish, naqshlarni aniqlash,
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sun’iy intellekt va uning imkoniyatlari, qo‘llanilishi, afzalliklari va kelajakdagi o‘rni haqida.">
+  <meta name="theme-color" content="#6257e8">
+
+  <title>AI Future | Sun’iy intellekt</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+
+<body data-lang="uz">
+
+  <div class="progress">
+    <span class="progress__bar" id="progressBar"></span>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container navbar">
+
+      <a href="index.html" class="logo">
+        <span class="logo__icon">AI</span>
+        <span>Future<span class="logo__dot">.</span></span>
+      </a>
+
+      <nav class="nav__links" id="mobile-menu" aria-label="Asosiy menyu">
+        <a href="#asosiy">
+          <span class="t-uz">Bosh sahifa</span>
+          <span class="t-en">Home</span>
+        </a>
+
+        <a href="#haqida">
+          <span class="t-uz">AI haqida</span>
+          <span class="t-en">About AI</span>
+        </a>
+
+        <a href="#imkoniyatlar">
+          <span class="t-uz">Imkoniyatlar</span>
+          <span class="t-en">Features</span>
+        </a>
+
+        <a href="#sohalar">
+          <span class="t-uz">Qo‘llanilishi</span>
+          <span class="t-en">Applications</span>
+        </a>
+
+        <a href="poster.html">
+          <span class="t-uz">Poster</span>
+          <span class="t-en">Poster</span>
+        </a>
+      </nav>
+
+      <div class="header__right">
+        <div class="lang" aria-label="Tilni tanlash">
+          <button type="button" data-set-lang="uz">UZ</button>
+          <button type="button" data-set-lang="en">EN</button>
+          <button type="button" data-set-lang="both">UZ+EN</button>
+        </div>
+
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          type="button"
+          aria-label="Menyuni ochish"
+          aria-controls="mobile-menu"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <div class="nav-backdrop" id="navBackdrop"></div>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero" id="asosiy">
+      <div class="container hero__grid">
+
+        <div class="hero__content">
+          <span class="hero__badge">
+            <span class="hero__badge-dot"></span>
+            <span class="t-uz">Kelajak texnologiyalari</span>
+            <span class="t-en">Future technologies</span>
+          </span>
+
+          <h1>
+            <span class="t-uz">Sun’iy intellekt — kelajak sari <span class="gradient-text">yangi imkoniyatlar</span></span>
+            <span class="t-en">Artificial Intelligence — <span class="gradient-text">New Opportunities</span> for the Future</span>
+          </h1>
+
+          <p class="hero__description">
+            <span class="t-uz">
+              Sun’iy intellekt inson hayotini o‘zgartirayotgan eng muhim zamonaviy
+              texnologiyalardan biridir. U bilim olish, ishlash va kundalik
+              vazifalarni bajarishda yangi imkoniyatlar yaratmoqda.
+            </span>
+            <span class="t-en">
+              Artificial intelligence is one of the most important modern technologies
+              transforming human life. It creates new opportunities for learning,
+              working and completing everyday tasks.
+            </span>
+          </p>
+
+          <div class="hero__actions">
+            <a href="#haqida" class="btn btn--primary">
+              <span class="t-uz">Kashf qilish</span>
+              <span class="t-en">Discover more</span>
+              <span>→</span>
+            </a>
+
+            <a href="poster.html" class="btn btn--outline">
+              <span class="t-uz">Poster sahifasi</span>
+              <span class="t-en">Poster page</span>
+            </a>
+          </div>
+
+          <div class="hero__stats">
+            <div>
+              <strong>AI</strong>
+              <span class="t-uz">Sun’iy intellekt</span>
+              <span class="t-en">Artificial Intelligence</span>
+            </div>
+            <div>
+              <strong>∞</strong>
+              <span class="t-uz">Imkoniyatlar</span>
+              <span class="t-en">Possibilities</span>
+            </div>
+            <div>
+              <strong>24/7</strong>
+              <span class="t-uz">Raqamli yordam</span>
+              <span class="t-en">Digital assistance</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__visual">
+          <div class="ai-orbit ai-orbit--one"></div>
+          <div class="ai-orbit ai-orbit--two"></div>
+
+          <div class="ai-main-card">
+            <div class="ai-main-card__top">
+              <span class="ai-status"></span>
+              <span>ARTIFICIAL INTELLIGENCE</span>
+            </div>
+
+            <div class="ai-brain">✦</div>
+
+            <div class="ai-main-card__title">THINK. LEARN. CREATE.</div>
+            <div class="ai-main-card__subtitle">The future is intelligent.</div>
+
+            <div class="ai-lines">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+
+          <div class="floating-card floating-card--top">
+            <span>🧠</span>
+            <div>
+              <strong>Machine Learning</strong>
+              <small>Smart technology</small>
+            </div>
+          </div>
+
+          <div class="floating-card floating-card--bottom">
+            <span>⚡</span>
+            <div>
+              <strong>Future is here</strong>
+              <small>Powered by AI</small>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="haqida">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="section-label">
+            <span class="t-uz">Asosiy tushuncha</span>
+            <span class="t-en">Basic concept</span>
+          </span>
+
+          <h2>
+            <span class="t-uz">Sun’iy intellekt <span class="gradient-text">nima?</span></span>
+            <span class="t-en">What is <span class="gradient-text">Artificial Intelligence?</span></span>
+          </h2>
+
+          <p>
+            <span class="t-uz">
+              Sun’iy intellekt — kompyuter tizimlarining inson aqli bilan bog‘liq
+              ayrim vazifalarni bajarish imkoniyatidir.
+            </span>
+            <span class="t-en">
+              Artificial intelligence is the ability of computer systems to perform
+              tasks associated with certain aspects of human intelligence.
+            </span>
+          </p>
+        </div>
+
+        <div class="about-grid">
+
+          <div class="about-card about-card--main">
+            <div class="about-card__icon">🧠</div>
+
+            <h3>
+              <span class="t-uz">Aqlli texnologiya</span>
+              <span class="t-en">Intelligent technology</span>
+            </h3>
+
+            <p>
+              <span class="t-uz">
+                SI ma’lumotlarni tahlil qilish, ulardan o‘rganish, tilni tushunish,
+                tasvirlarni aniqlash va turli vazifalarni bajarishda yordam beradi.
+              </span>
+              <span class="t-en">
+                AI helps analyze data, learn from it, understand language,
+                recognize images and perform various tasks.
+              </span>
+            </p>
+
+            <button class="say" type="button" data-speak aria-pressed="false">
+              <span>🔊</span>
+              <span class="t-uz">Ovozli tinglash</span>
+              <span class="t-en">Listen</span>
+            </button>
+          </div>
+
+          <div class="about-side">
+            <article class="mini-card">
+              <span class="mini-card__number">01</span>
+              <div>
+                <h3>
+                  <span class="t-uz">O‘rganish</span>
+                  <span class="t-en">Learning</span>
+                </h3>
+                <p>
+                  <span class="t-uz">Ma’lumotlar asosida yangi qonuniyatlarni aniqlash.</span>
+                  <span class="t-en">Finding patterns based on data.</span>
+                </p>
+              </div>
+            </article>
+
+            <article class="mini-card">
+              <span class="mini-card__number">02</span>
+              <div>
+                <h3>
+                  <span class="t-uz">Tahlil qilish</span>
+                  <span class="t-en">Analysis</span>
+                </h3>
+                <p>
+                  <span class="t-uz">Ma’lumotlarni qayta ishlash va xulosalar chiqarish.</span>
+                  <span class="t-en">Processing information and drawing conclusions.</span>
+                </p>
+              </div>
+            </article>
+
+            <article class="mini-card">
+              <span class="mini-card__number">03</span>
+              <div>
+                <h3>
+                  <span class="t-uz">Yordam berish</span>
+                  <span class="t-en">Assistance</span>
+                </h3>
+                <p>
+                  <span class="t-uz">Insonlarning turli vazifalarini osonlashtirish.</span>
+                  <span class="t-en">Making different human tasks easier.</span>
+                </p>
+              </div>
+            </article>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CAPABILITIES -->
+    <section class="section section--soft" id="imkoniyatlar">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="section-label">
+            <span class="t-uz">Asosiy afzalliklar</span>
+            <span class="t-en">Main advantages</span>
+          </span>
+
+          <h2>
+            <span class="t-uz">Sun’iy intellektning <span class="gradient-text">imkoniyatlari</span></span>
+            <span class="t-en">The <span class="gradient-text">capabilities</span> of AI</span>
+          </h2>
+
+          <p>
+            <span class="t-uz">Sun’iy intellekt turli sohalarda samaradorlikni oshirishga yordam beradi.</span>
+            <span class="t-en">Artificial intelligence helps improve efficiency in various fields.</span>
+          </p>
+        </div>
+
+        <div class="feature-grid">
+
+          <article class="feature-card">
+            <div class="feature-icon feature-icon--purple">📚</div>
+            <span class="feature-number">01</span>
+            <h3>
+              <span class="t-uz">O‘rganish</span>
+              <span class="t-en">Learning</span>
+            </h3>
+            <p>
+              <span class="t-uz">Ma’lumotlardan foydalanib, qonuniyatlarni aniqlash va tajribadan o‘rganish.</span>
+              <span class="t-en">Discovering patterns and learning from experience using data.</span>
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon feature-icon--blue">💬</div>
+            <span class="feature-number">02</span>
+            <h3>
+              <span class="t-uz">Tilni tushunish</span>
+              <span class="t-en">Language processing</span>
+            </h3>
+            <p>
+              <span class="t-uz">Matnlarni tahlil qilish, tarjima qilish va savollarga javob berish.</span>
+              <span class="t-en">Analyzing texts, translating and answering questions.</span>
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon feature-icon--green">🖼️</div>
+            <span class="feature-number">03</span>
+            <h3>
+              <span class="t-uz">Tasvirlarni aniqlash</span>
+              <span class="t-en">Image recognition</span>
+            </h3>
+            <p>
+              <span class="t-uz">Rasm va videolardagi obyektlarni aniqlash va tasniflash.</span>
+              <span class="t-en">Identifying and classifying objects in images and videos.</span>
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon feature-icon--orange">📊</div>
+            <span class="feature-number">04</span>
+            <h3>
+              <span class="t-uz">Ma’lumotlar tahlili</span>
+              <span class="t-en">Data analysis</span>
+            </h3>
+            <p>
+              <span class="t-uz">Katta hajmdagi ma’lumotlardan foydali xulosalar chiqarish.</span>
+              <span class="t-en">Extracting useful insights from large datasets.</span>
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon feature-icon--pink">🤖</div>
+            <span class="feature-number">05</span>
+            <h3>
+              <span class="t-uz">Avtomatlashtirish</span>
+              <span class="t-en">Automation</span>
+            </h3>
+            <p>
+              <span class="t-uz">Takroriy ishlarni avtomatik bajarish va vaqtni tejash.</span>
+              <span class="t-en">Automating repetitive tasks and saving time.</span>
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon feature-icon--cyan">💡</div>
+            <span class="feature-number">06</span>
+            <h3>
+              <span class="t-uz">Tavsiyalar</span>
+              <span class="t-en">Recommendations</span>
+            </h3>
+            <p>
+              <span class="t-uz">Foydalanuvchiga mos tavsiyalar va takliflarni shakllantirish.</span>
+              <span class="t-en">Creating personalized suggestions and recommendations.</span>
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- APPLICATIONS -->
+    <section class="section" id="sohalar">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="section-label">
+            <span class="t-uz">Hayotdagi o‘rni</span>
+            <span class="t-en">Real-world applications</span>
+          </span>
+
+          <h2>
+            <span class="t-uz">AI qaysi <span class="gradient-text">sohalarda</span> qo‘llaniladi?</span>
+            <span class="t-en">Where is AI <span class="gradient-text">used?</span></span>
+          </h2>
+
+          <p>
+            <span class="t-uz">Bugungi kunda sun’iy intellekt ko‘plab sohalarda qo‘llanilmoqda.</span>
+            <span class="t-en">Today, artificial intelligence is used in many different fields.</span>
+          </p>
+        </div>
+
+        <div class="application-grid">
+
+          <article class="application-card">
+            <div class="application-card__top">
+              <span class="application-icon">🏥</span>
+              <span class="application-tag">01 / HEALTH</span>
+            </div>
+            <h3>
+              <span class="t-uz">Tibbiyot</span>
+              <span class="t-en">Healthcare</span>
+            </h3>
+            <p>
+              <span class="t-uz">Tibbiy tasvirlarni tahlil qilish, kasalliklarni aniqlashga ko‘maklashish va ilmiy tadqiqotlarni tezlashtirish.</span>
+              <span class="t-en">Analyzing medical images, supporting diagnosis and accelerating scientific research.</span>
+            </p>
+          </article>
+
+          <article class="application-card">
+            <div class="application-card__top">
+              <span class="application-icon">🎓</span>
+              <span class="application-tag">02 / EDUCATION</span>
+            </div>
+            <h3>
+              <span class="t-uz">Ta’lim</span>
+              <span class="t-en">Education</span>
+            </h3>
+            <p>
+              <span class="t-uz">Shaxsiy o‘quv rejalari, tushuntirishlar, tarjimalar va bilimni mustahkamlash.</span>
+              <span class="t-en">Personalized learning plans, explanations, translations and knowledge support.</span>
+            </p>
+          </article>
+
+          <article class="application-card">
+            <div class="application-card__top">
+              <span class="application-icon">🏢</span>
+              <span class="application-tag">03 / BUSINESS</span>
+            </div>
+            <h3>
+              <span class="t-uz">Biznes</span>
+              <span class="t-en">Business</span>
+            </h3>
+            <p>
+              <span class="t-uz">Mijozlarga xizmat ko‘rsatish, bozorni tahlil qilish va ish jarayonlarini avtomatlashtirish.</span>
+              <span class="t-en">Customer service, market analysis and workflow automation.</span>
+            </p>
+          </article>
+
+          <article class="application-card">
+            <div class="application-card__top">
+              <span class="application-icon">🚗</span>
+              <span class="application-tag">04 / TRANSPORT</span>
+            </div>
+            <h3>
+              <span class="t-uz">Transport</span>
+              <span class="t-en">Transportation</span>
+            </h3>
+            <p>
+              <span class="t-uz">Yo‘nalishlarni optimallashtirish, transport oqimini tahlil qilish va haydovchiga yordam berish.</span>
+              <span class="t-en">Optimizing routes, analyzing traffic and assisting drivers.</span>
+            </p>
+          </article>
+
+          <article class="application-card">
+            <div class="application-card__top">
+              <span class="application-icon">🌾</span>
+              <span class="application-tag">05 / AGRICULTURE</span>
+            </div>
+            <h3>
+              <span class="t-uz">Qishloq xo‘jaligi</span>
+              <span class="t-en">Agriculture</span>
+            </h3>
+            <p>
+              <span class="t-uz">Hosildorlikni kuzatish, ekinlar holatini baholash va resurslardan samarali foydalanish.</span>
+              <span class="t-en">Monitoring yields, assessing crops and using resources efficiently.</span>
+            </p>
+          </article>
+
+          <article class="application-card">
+            <div class="application-card__top">
+              <span class="application-icon">🎨</span>
+              <span class="application-tag">06 / CREATIVE</span>
+            </div>
+            <h3>
+              <span class="t-uz">Dizayn va ijod</span>
+              <span class="t-en">Design and creativity</span>
+            </h3>
+            <p>
+              <span class="t-uz">Tasvirlar, g‘oyalar, matnlar va ijodiy loyihalarni yaratishda yordam berish.</span>
+              <span class="t-en">Helping create images, ideas, texts and creative projects.</span>
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- RISKS -->
+    <section class="section section--soft" id="qoidalar">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="section-label">
+            <span class="t-uz">Mas’uliyatli foydalanish</span>
+            <span class="t-en">Responsible use</span>
+          </span>
+
+          <h2>
+            <span class="t-uz">Imkoniyatlar bilan birga <span class="gradient-text">mas’uliyat</span></span>
+            <span class="t-en">With opportunities comes <span class="gradient-text">responsibility</span></span>
+          </h2>
+
+          <p>
+            <span class="t-uz">
+              Sun’iy intellektdan foydalanishda uning cheklovlari, xavfsizlik va
+              shaxsiy ma’lumotlar himoyasini ham hisobga olish zarur.
+            </span>
+            <span class="t-en">
+              When using artificial intelligence, it is important to consider its
+              limitations, security and personal data protection.
+            </span>
+          </p>
+        </div>
+
+        <div class="responsibility-grid">
+          <article class="responsibility-card">
+            <span>🔐</span>
+            <h3>
+              <span class="t-uz">Maxfiylik</span>
+              <span class="t-en">Privacy</span>
+            </h3>
+            <p>
+              <span class="t-uz">Shaxsiy va maxfiy ma’lumotlarni himoya qilish.</span>
+              <span class="t-en">Protecting personal and confidential information.</span>
+            </p>
+          </article>
+
+          <article class="responsibility-card">
+            <span>🔎</span>
+            <h3>
+              <span class="t-uz">Tekshirish</span>
+              <span class="t-en">Verification</span>
+            </h3>
+            <p>
+              <span class="t-uz">AI bergan javoblarni ishonchli manbalar orqali tekshirish.</span>
+              <span class="t-en">Checking AI-generated answers using reliable sources.</span>
+            </p>
+          </article>
+
+          <article class="responsibility-card">
+            <span>⚖️</span>
+            <h3>
+              <span class="t-uz">Adolat</span>
+              <span class="t-en">Fairness</span>
+            </h3>
+            <p>
+              <span class="t-uz">Kamsitish va nohaq qarorlar xavfini kamaytirish.</span>
+              <span class="t-en">Reducing the risk of discrimination and unfair decisions.</span>
+            </p>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONCLUSION -->
+    <section class="section">
+      <div class="container">
+        <div class="conclusion">
+          <span class="section-label">
+            <span class="t-uz">Xulosa</span>
+            <span class="t-en">Conclusion</span>
+          </span>
+
+          <h2>
+            <span class="t-uz">Kelajak — bilim va <span class="gradient-text">texnologiya</span> bilan</span>
+            <span class="t-en">The future belongs to knowledge and <span class="gradient-text">technology</span></span>
+          </h2>
+
+          <p>
+            <span class="t-uz">
+              Sun’iy intellekt insoniyat uchun katta imkoniyatlar yaratmoqda.
+              Undan to‘g‘ri, ongli va mas’uliyat bilan foydalanish ta’lim,
+              ilm-fan, iqtisodiyot va kundalik hayot rivojiga xizmat qiladi.
+              Eng muhimi, sun’iy intellekt insonning o‘rnini to‘liq egallash
+              uchun emas, balki uning imkoniyatlarini kengaytirish uchun
+              foydali vosita bo‘lishi kerak.
+            </span>
+            <span class="t-en">
+              Artificial intelligence creates great opportunities for humanity.
+              Using it correctly, thoughtfully and responsibly can support the
+              development of education, science, the economy and everyday life.
+              Most importantly, AI should be a useful tool that expands human
+              capabilities rather than simply replacing people.
+            </span>
+          </p>
+
+          <a href="poster.html" class="btn btn--primary conclusion__button">
+            <span class="t-uz">Poster bilan tanishish</span>
+            <span class="t-en">Explore the poster</span>
+            <span>→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="index.html" class="logo">
+        <span class="logo__icon">AI</span>
+        <span>Future<span class="logo__dot">.</span></span>
+      </a>
+
+      <p>
+        © <span data-current-year></span> AI Future.
+        <span class="t-uz">Barcha huquqlar himoyalangan.</span>
+        <span class="t-en">All rights reserved.</span>
+      </p>
+
+      <a href="#asosiy" class="footer__top">
+        <span class="t-uz">Yuqoriga ↑</span>
+        <span class="t-en">Back to top ↑</span>
+      </a>
+    </div>
+  </footer>
+
+</body>
+</html>
+ tilni tushunish va murakkab vazifalarni bajarish imkoniyatlarini o‘rganuvchi soha."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
