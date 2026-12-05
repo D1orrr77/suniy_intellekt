@@ -1,10 +1,11 @@
 
-document.addEventListener("DOMContentLoaded", () => {
-  "use strict";
+"use strict";
 
-  /* ================================
-     1. TIL ALMASHTIRISH: UZ / EN / UZ+EN
-  ================================= */
+document.addEventListener("DOMContentLoaded", () => {
+
+  /* ======================================
+     1. LANGUAGE SWITCHER
+  ====================================== */
 
   const languageButtons = document.querySelectorAll("[data-set-lang]");
   const supportedLanguages = ["uz", "en", "both"];
@@ -15,6 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     document.body.dataset.lang = language;
+    document.documentElement.lang = language === "en" ? "en" : "uz";
 
     languageButtons.forEach((button) => {
       const isActive = button.dataset.setLang === language;
@@ -26,7 +28,7 @@ document.addEventListener("DOMContentLoaded", () => {
     try {
       localStorage.setItem("site-language", language);
     } catch (error) {
-      console.warn("Til sozlamasini saqlab bo‘lmadi:", error);
+      console.warn("Til sozlamasini saqlash imkoni bo‘lmadi.", error);
     }
   }
 
@@ -35,7 +37,7 @@ document.addEventListener("DOMContentLoaded", () => {
   try {
     savedLanguage = localStorage.getItem("site-language") || "uz";
   } catch (error) {
-    console.warn("Saqlangan tilni o‘qib bo‘lmadi:", error);
+    console.warn("Til sozlamasini o‘qish imkoni bo‘lmadi.", error);
   }
 
   setLanguage(savedLanguage);
@@ -46,66 +48,56 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  /* ================================
-     2. MOBIL MENYU
-  ================================= */
 
-  const menuToggle =
-    document.querySelector("#menuToggle") ||
-    document.querySelector(".menu-toggle") ||
-    document.querySelector("[data-menu-toggle]");
+  /* ======================================
+     2. MOBILE MENU
+  ====================================== */
 
-  const mobileMenu =
-    document.querySelector("#mobile-menu") ||
-    document.querySelector(".mobile-menu") ||
-    document.querySelector("[data-mobile-menu]");
+  const menuToggle = document.querySelector("#menuToggle");
+  const mobileMenu = document.querySelector("#mobile-menu");
+  const backdrop = document.querySelector("#navBackdrop");
 
-  const menuBackdrop =
-    document.querySelector("#navBackdrop") ||
-    document.querySelector(".nav-backdrop");
+  function openMenu() {
+    if (!mobileMenu || !menuToggle) return;
+
+    mobileMenu.classList.add("is-open");
+    menuToggle.setAttribute("aria-expanded", "true");
+    menuToggle.setAttribute("aria-label", "Menyuni yopish");
+
+    if (backdrop) {
+      backdrop.classList.add("is-visible");
+    }
+
+    document.body.classList.add("menu-open");
+  }
 
   function closeMenu() {
-    if (!mobileMenu) return;
+    if (!mobileMenu || !menuToggle) return;
 
-    mobileMenu.classList.remove("is-open", "active", "open");
+    mobileMenu.classList.remove("is-open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Menyuni ochish");
+
+    if (backdrop) {
+      backdrop.classList.remove("is-visible");
+    }
+
     document.body.classList.remove("menu-open");
-
-    if (menuBackdrop) {
-      menuBackdrop.classList.remove("is-visible", "active");
-    }
-
-    if (menuToggle) {
-      menuToggle.setAttribute("aria-expanded", "false");
-    }
   }
 
   function toggleMenu() {
     if (!mobileMenu) return;
 
-    const isOpen =
-      mobileMenu.classList.contains("is-open") ||
-      mobileMenu.classList.contains("active") ||
-      mobileMenu.classList.contains("open");
+    const isOpen = mobileMenu.classList.contains("is-open");
 
-    closeMenu();
-
-    if (!isOpen) {
-      mobileMenu.classList.add("is-open");
-      document.body.classList.add("menu-open");
-
-      if (menuBackdrop) {
-        menuBackdrop.classList.add("is-visible");
-      }
-
-      if (menuToggle) {
-        menuToggle.setAttribute("aria-expanded", "true");
-      }
+    if (isOpen) {
+      closeMenu();
+    } else {
+      openMenu();
     }
   }
 
   if (menuToggle && mobileMenu) {
-    menuToggle.setAttribute("aria-expanded", "false");
-
     menuToggle.addEventListener("click", toggleMenu);
 
     mobileMenu.querySelectorAll("a").forEach((link) => {
@@ -113,45 +105,67 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  if (menuBackdrop) {
-    menuBackdrop.addEventListener("click", closeMenu);
+  if (backdrop) {
+    backdrop.addEventListener("click", closeMenu);
   }
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 760) {
+      closeMenu();
+    }
+  });
+
+
+  /* ======================================
+     3. ESCAPE KEY
+  ====================================== */
 
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
       closeMenu();
-
-      if ("speechSynthesis" in window) {
-        speechSynthesis.cancel();
-      }
+      stopSpeech();
     }
   });
 
-  /* ================================
-     3. OVOZLI O‘QISH
-  ================================= */
+
+  /* ======================================
+     4. TEXT TO SPEECH
+  ====================================== */
 
   let currentUtterance = null;
+  let currentSpeechButton = null;
 
   function getUzbekText(container) {
     if (!container) return "";
 
     const uzbekElements = container.querySelectorAll(".t-uz");
 
-    if (uzbekElements.length) {
+    if (uzbekElements.length > 0) {
       return Array.from(uzbekElements)
         .map((element) => element.textContent.trim())
         .filter(Boolean)
         .join(". ");
     }
 
-    const uzbekBlock = container.querySelector(".speech__uz");
+    return container.textContent.trim();
+  }
 
-    if (uzbekBlock) {
-      return uzbekBlock.textContent.trim();
+  function resetSpeechButton() {
+    if (currentSpeechButton) {
+      currentSpeechButton.classList.remove("is-speaking");
+      currentSpeechButton.setAttribute("aria-pressed", "false");
     }
 
-    return container.textContent.trim();
+    currentSpeechButton = null;
+    currentUtterance = null;
+  }
+
+  function stopSpeech() {
+    if ("speechSynthesis" in window) {
+      speechSynthesis.cancel();
+    }
+
+    resetSpeechButton();
   }
 
   function speakText(container, button) {
@@ -160,18 +174,12 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    if (speechSynthesis.speaking) {
-      speechSynthesis.cancel();
+    if (speechSynthesis.speaking || speechSynthesis.pending) {
+      const sameButton = currentSpeechButton === button;
 
-      document.querySelectorAll("[data-speak], .say").forEach((item) => {
-        item.classList.remove("is-speaking");
-        item.setAttribute("aria-pressed", "false");
-      });
+      stopSpeech();
 
-      if (currentUtterance && currentUtterance._button === button) {
-        currentUtterance = null;
-        return;
-      }
+      if (sameButton) return;
     }
 
     const text = getUzbekText(container);
@@ -181,57 +189,49 @@ document.addEventListener("DOMContentLoaded", () => {
     const utterance = new SpeechSynthesisUtterance(text);
 
     utterance.lang = "uz-UZ";
-    utterance.rate = 0.92;
+    utterance.rate = 0.9;
     utterance.pitch = 1;
     utterance.volume = 1;
-    utterance._button = button;
 
     currentUtterance = utterance;
+    currentSpeechButton = button;
 
-    if (button) {
-      button.classList.add("is-speaking");
-      button.setAttribute("aria-pressed", "true");
-    }
+    button.classList.add("is-speaking");
+    button.setAttribute("aria-pressed", "true");
 
-    function resetSpeech() {
-      if (button) {
-        button.classList.remove("is-speaking");
-        button.setAttribute("aria-pressed", "false");
-      }
-
+    utterance.onend = () => {
       if (currentUtterance === utterance) {
-        currentUtterance = null;
+        resetSpeechButton();
       }
-    }
+    };
 
-    utterance.onend = resetSpeech;
-    utterance.onerror = resetSpeech;
+    utterance.onerror = () => {
+      if (currentUtterance === utterance) {
+        resetSpeechButton();
+      }
+    };
 
     speechSynthesis.speak(utterance);
   }
 
-  document.addEventListener("click", (event) => {
-    const button = event.target.closest("[data-speak], .say");
+  document.querySelectorAll("[data-speak], .say").forEach((button) => {
+    button.addEventListener("click", () => {
+      const container =
+        button.closest(".about-card") ||
+        button.closest(".speech") ||
+        button.closest(".speech-card") ||
+        button.parentElement;
 
-    if (!button) return;
-
-    const container =
-      button.closest(".speech") ||
-      button.closest(".speech-card") ||
-      button.closest("article") ||
-      button.parentElement;
-
-    speakText(container, button);
+      speakText(container, button);
+    });
   });
 
-  /* ================================
-     4. SAHIFA BO‘YICHA O‘QISH JARAYONI
-  ================================= */
 
-  const progressBar =
-    document.querySelector("#progressBar") ||
-    document.querySelector(".progress__bar") ||
-    document.querySelector("[data-progress-bar]");
+  /* ======================================
+     5. SCROLL PROGRESS
+  ====================================== */
+
+  const progressBar = document.querySelector("#progressBar");
 
   function updateProgress() {
     if (!progressBar) return;
@@ -239,67 +239,75 @@ document.addEventListener("DOMContentLoaded", () => {
     const scrollTop =
       window.scrollY || document.documentElement.scrollTop;
 
-    const scrollHeight =
+    const totalHeight =
       document.documentElement.scrollHeight -
       document.documentElement.clientHeight;
 
-    const progress =
-      scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+    const percentage =
+      totalHeight > 0 ? (scrollTop / totalHeight) * 100 : 0;
 
-    progressBar.style.width = `${Math.min(progress, 100)}%`;
-    progressBar.setAttribute("aria-valuenow", String(Math.round(progress)));
+    progressBar.style.width = `${Math.min(100, percentage)}%`;
   }
 
-  window.addEventListener("scroll", updateProgress, { passive: true });
+  window.addEventListener("scroll", updateProgress, {
+    passive: true
+  });
+
   window.addEventListener("resize", updateProgress);
+
   updateProgress();
 
-  /* ================================
-     5. YILNI AVTOMATIK YANGILASH
-  ================================= */
+
+  /* ======================================
+     6. CURRENT YEAR
+  ====================================== */
 
   document.querySelectorAll("[data-current-year]").forEach((element) => {
     element.textContent = new Date().getFullYear();
   });
 
-  /* ================================
-     6. ANIMATSIYA VA KO‘RINISH
-  ================================= */
 
-  const animatedElements = document.querySelectorAll(
-    "[data-reveal], .reveal"
-  );
+  /* ======================================
+     7. ANCHOR SCROLL
+  ====================================== */
 
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(
-      (entries, currentObserver) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            currentObserver.unobserve(entry.target);
-          }
-        });
-      },
-      {
-        threshold: 0.12,
-        rootMargin: "0px 0px -35px 0px",
-      }
-    );
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener("click", (event) => {
+      const targetId = link.getAttribute("href");
 
-    animatedElements.forEach((element) => {
-      observer.observe(element);
+      if (!targetId || targetId === "#") return;
+
+      const target = document.querySelector(targetId);
+
+      if (!target) return;
+
+      event.preventDefault();
+
+      target.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "auto"
+          : "smooth",
+        block: "start"
+      });
+
+      closeMenu();
     });
-  } else {
-    animatedElements.forEach((element) => {
-      element.classList.add("is-visible");
-    });
-  }
+  });
 
-  /* ================================
-     7. TASHQI HAVOLALAR XAVFSIZLIGI
-  ================================= */
+
+  /* ======================================
+     8. EXTERNAL LINKS SECURITY
+  ====================================== */
 
   document.querySelectorAll('a[target="_blank"]').forEach((link) => {
     link.setAttribute("rel", "noopener noreferrer");
   });
+
+
+  /* ======================================
+     9. INITIALIZATION
+  ====================================== */
+
+  document.body.classList.add("page-loaded");
+
 });
