@@ -1495,3 +1495,27 @@ html[data-lang="both"] .t-en {
     transition-duration: .01ms !important;
   }
 }
+
+/* =========================================
+   CURSOR POINTER
+========================================= */
+
+a,
+button,
+.say,
+.hero__actions a,
+.conclusion__button,
+.poster-button,
+.lang button,
+#menuToggle,
+.logo,
+.nav__links a,
+.about-card,
+.mini-card,
+.feature-card,
+.application-card,
+.responsibility-card,
+.poster-card,
+.footer a {
+  cursor: pointer;
+}
